@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f3ea;
+  --color-card: #fffdf8;
+  --color-ink: #2b2a26;
+  --color-muted: #7a7468;
+  --color-line: #e7dfd1;
+  --color-accent: #b96a48;
+  --color-accent-soft: #f2e0d6;
+  --color-teal: #3f7c73;
+  --color-teal-soft: #ddebe6;
+  --color-danger: #b5483e;
+  --color-warn: #a8742c;
+  --color-good: #4e7f5a;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: #eed8c9;
+  }
+
+  input[type="date"],
+  input[type="time"] {
+    min-height: 2.5rem;
+  }
+}

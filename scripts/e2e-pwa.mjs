@@ -1,0 +1,40 @@
+// Usage: build + preview the PWA on 4173, then run this script.
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+const url = process.env.APP_URL ?? 'http://localhost:4173/'
+const browser = await chromium.launch({ channel: 'chromium' })
+const context = await browser.newContext()
+const page = await context.newPage({ viewport: { width: 390, height: 844 } })
+const errors = []
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })
+page.on('pageerror', (e) => errors.push(e.message))
+await page.goto(url, { waitUntil: 'networkidle' })
+const heading = await page.getByRole('heading', { level: 1 }).innerText()
+console.log('heading', heading)
+const manifestHref = await page.locator('link[rel="manifest"]').getAttribute('href')
+console.log('manifest href', manifestHref)
+const manifestResponse = await page.request.get(new URL(manifestHref, page.url()).href)
+console.log('manifest status', manifestResponse.status())
+const manifest = await manifestResponse.json()
+console.log('manifest', manifest.name, manifest.display, manifest.icons.length)
+const registrations = await page.evaluate(async () => {
+  await navigator.serviceWorker.ready
+  return navigator.serviceWorker.getRegistrations().then((items) => items.map((item) => ({ scope: item.scope, active: Boolean(item.active) })))
+})
+console.log('registrations', registrations)
+assert.ok(registrations.some((item) => item.active), 'service worker not active')
+const firstControlled = await page.evaluate(() => Boolean(navigator.serviceWorker.controller))
+console.log('controlled before reload', firstControlled)
+await page.reload({ waitUntil: 'networkidle' })
+const controlledAfterReload = await page.evaluate(() => Boolean(navigator.serviceWorker.controller))
+console.log('controlled after reload', controlledAfterReload)
+assert.equal(controlledAfterReload, true)
+await context.setOffline(true)
+await page.reload({ waitUntil: 'domcontentloaded' })
+await page.getByRole('heading', { level: 1 }).waitFor()
+console.log('offline heading', await page.getByRole('heading', { level: 1 }).innerText())
+await page.getByRole('button', { name: '回看' }).click()
+await page.getByRole('heading', { name: '回看' }).waitFor()
+console.log('offline nav ok')
+console.log('errors', errors)
+await browser.close()
