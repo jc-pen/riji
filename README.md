@@ -2,7 +2,17 @@
 
 手机优先的每日记录与生活优化 PWA。设计参考《稀缺》里的个人方法：留余闲、建缓冲、把好行为变成默认、把担忧外化。
 
+- 线上：https://jc-pen.github.io/riji/
+- 仓库：https://github.com/jc-pen/riji
+
 ![今日](docs/screenshots/today.png)
+
+## iPhone 安装
+
+1. 用 Safari 打开线上地址。
+2. 点底部中间的分享按钮。
+3. 往下滑，点「添加到主屏幕」。
+4. 点「添加」，以后从主屏幕打开。
 
 ## 现在能做什么
 
@@ -23,7 +33,7 @@
 - 手机和电脑自动同步（A+，见决策记录）
 - AI 整理和复盘
 - 系统通知提醒和番茄钟。截止日期目前只在应用内标「今天到期 / 逾期」。
-- 公网部署。部署需要一个静态托管账号；上线后才能用手机打开「添加到主屏幕」。
+- 导入旧备忘录
 
 ## 运行
 
@@ -40,13 +50,20 @@ pnpm typecheck
 pnpm build
 ```
 
-当前这台 Mac 没有全局 `node`，开发/构建用的是项目内 `.node-dist` 里的官方 Node 24。具体环境变量和命令见 [docs/dev-setup.md](docs/dev-setup.md)。
+当前环境的 Node / pnpm 说明见 [docs/dev-setup.md](docs/dev-setup.md)。
 
 ## 数据
 
 - 全部存在当前浏览器的 IndexedDB 里，没有账号，也没有上传。
+- 每台设备的浏览器各存一份；手机和电脑目前不会自动同步。
 - 清缓存、换手机、浏览器清理会丢数据；请定期在「设置」里导出备份。
 - 第一版没有云同步；A+ 方案和后续技术选择见 [docs/decisions-life-app.md](docs/decisions-life-app.md)。
+
+## 部署
+
+- 推送到 `main` 会自动运行 `.github/workflows/deploy.yml`：测试、构建，然后部署到 GitHub Pages。
+- 站点在子路径 `/riji/`，构建时由 `VITE_BASE` 传入。
+- 仓库是公开的；密钥和个人数据不要提交。
 
 ## 验证
 

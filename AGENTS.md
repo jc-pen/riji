@@ -7,8 +7,9 @@
 - 说明：日迹，手机优先的本地 PWA，包含情绪记录、每日复盘、待办、时间块；设计参考 `稀缺.docx` 里的余闲、缓冲、如果…就…和担忧外化。
 - 技术栈：Vite + React 19 + TypeScript + Tailwind CSS v4 + Dexie（IndexedDB）+ vite-plugin-pwa；无后端。
 - 入口：`index.html` → `src/main.tsx`；主界面在 `src/App.tsx`。
+- 线上：https://jc-pen.github.io/riji/（GitHub Pages；仓库 https://github.com/jc-pen/riji 公开）
 - 决策记录：`docs/decisions-life-app.md`
-- 第一版范围：本地数据、JSON 导出/导入、PWA 离线；不包含账号、云同步、AI 整理和公网部署。
+- 第一版范围：本地数据、JSON 导出/导入、PWA 离线；已部署到 GitHub Pages；不包含账号、云同步、AI 整理。
 
 ## 常用命令
 
@@ -21,6 +22,7 @@
 - 端到端：先启动 dev（5173），再 `node scripts/e2e.mjs`
 - PWA / 离线：先启动 preview（4173），再 `node scripts/e2e-pwa.mjs`
 - WebKit 冒烟：同上，再 `node scripts/e2e-webkit.mjs`
+- 部署：push `main` 后 GitHub Actions 自动运行（`.github/workflows/deploy.yml`）
 
 本机没有全局 node / npm；DSH 自带 Node 不能用于 Vite/Rollup。环境变量、Node 和 pnpm 的实际路径、Playwright 浏览器目录都见 `docs/dev-setup.md`。跑不通的命令不要写进这里；新增或改动命令时同步更新本节。
 
@@ -36,6 +38,7 @@ src/
 scripts/       Playwright 端到端、PWA 离线、WebKit 冒烟
 docs/          决策记录、环境说明、截图
 public/        图标、favicon
+.github/       GitHub Pages 部署 workflow
 ```
 
 ## 约定
@@ -45,13 +48,13 @@ public/        图标、favicon
 - 改数据结构要升 Dexie 版本并写迁移；改备份格式要升版本并更新校验。
 - 纯逻辑改动先补 `src/lib/*.test.ts`；能用后跑 `pnpm test`、`pnpm typecheck`、`pnpm build`，并在浏览器走一遍关键流程。
 - 只改与任务相关的文件，不顺手重构无关代码。
-- 不把密钥、令牌、个人数据写进仓库或日志；不提交 `.node-dist`、`.pnpm-store`、`.cache`、`稀缺.docx`。
+- 仓库是公开的：不把密钥、令牌、个人数据写进仓库或日志；不提交 `.node-dist`、`.pnpm-store`、`.cache`、`稀缺.docx`。
 - 回复用中文，去掉套话，直接给结论和依据。
 - 改完能用后用 Git 存档。
 
 ## 下一步
 
-- [ ] 部署到静态托管，手机装成 PWA（需要托管账号和手机系统）
+- [x] 部署到 GitHub Pages（https://jc-pen.github.io/riji/）
 - [ ] A+：手机和电脑自动同步
 - [ ] 可选 AI 整理 / 复盘
 - [ ] 可选：系统通知提醒 / 番茄钟（第一版截止日期只在应用内标记）
